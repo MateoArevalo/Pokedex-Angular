@@ -1,0 +1,16 @@
+<main id="container">
+  <app-tarjeta-detalle [pokemon]="pokemonSeleccionado" (clicked)="cambiarEstadoDetalle()" [abierto]="detalle"
+    [ngClass]="{abierto: detalle}" />
+  <app-foto-pokemon [pokemon]="pokemonSeleccionado" [ngClass]="{abierto: detalle}" />
+  <div id="tarjetasContainer" (scroll)="onScroll($event)">
+    @for (pokemon of listaPokemon; track $index) {
+    <app-tarjeta-pokemon [data]="pokemon" [seleccionado]="pokemonSeleccionado?.name === pokemon.name"
+      (clickeado)="tarjetaSeleccionada($event)" />
+    }
+    @if(cargando)
+    {
+    <img src="assets/img/spinner.svg" alt="Loading..." id="spinner">
+    }
+  </div>
+
+</main>
